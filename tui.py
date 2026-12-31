@@ -164,7 +164,7 @@ def create_table(filename, scroll_offset, max_rows):
     return table
 
 
-def create_footer(mode, scroll_offset, total_rows):
+def create_footer(mode, scroll_offset, total_rows, max_rows):
     if mode == "VIEW":
         return Text(
             " VIEW  |  Auto-follow enabled  |  PageUp/PageDown Navigate  |  Ctrl+C Quit",
@@ -248,7 +248,7 @@ def main():
                     if redraw:
                         table = create_table(filename, scroll_offset, max_rows)
 
-                        footer = create_footer(mode, scroll_offset, total_rows)
+                        footer = create_footer(mode, scroll_offset, total_rows, max_rows)
 
                         live.update( Group(table, footer), refresh=False)
 
